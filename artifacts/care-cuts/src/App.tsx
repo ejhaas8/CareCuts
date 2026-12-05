@@ -1,5 +1,5 @@
 import { type FormEvent, type ReactNode, useState } from 'react';
-import { ArrowDownRight, Menu, X } from 'lucide-react';
+import { ArrowDownRight, Check, Menu, Minus, X } from 'lucide-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
@@ -31,35 +31,137 @@ async function sendToWeb3Forms(fields: Record<string, string>) {
 
 const navItems = [
   { href: '#what-we-do', label: 'What we do' },
-  { href: '#why-it-matters', label: 'Why it matters' },
-  { href: '#request', label: 'Request a visit' },
+  { href: '#kits', label: 'What we bring' },
+  { href: '#how-it-works', label: 'How it works' },
   { href: '#volunteer', label: 'Volunteer' },
-  { href: '#partner', label: 'Partner with us' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+const weDo = [
+  'Bring free hair care and hygiene supplies, chosen for the person who needs them',
+  'Lend a hand with simple things like brushing, detangling, or washing hair, if the person wants help',
+  'Sit, talk, and take our time',
+  'Coordinate with nurses, shelter staff, school staff, or family before every visit',
+];
+
+const weDoNot = [
+  'Give professional haircuts, fades, or styling. We are not licensed barbers or cosmetologists',
+  'Offer chemical services like coloring, relaxing, or perms',
+  'Provide medical, nursing, or wound care',
+  'Charge anyone for anything',
+];
+
+const kitGroups = [
+  {
+    number: '01',
+    title: 'Hair care',
+    items: ['Shampoo and conditioner', 'Rinse free shampoo caps', 'Wide tooth combs and brushes', 'Detangler, hair ties, bonnets, and durags'],
+  },
+  {
+    number: '02',
+    title: 'Shaving',
+    items: ['Disposable razors', 'Shave cream', 'Aftershave balm'],
+  },
+  {
+    number: '03',
+    title: 'Oral care',
+    items: ['Toothbrushes', 'Toothpaste', 'Floss'],
+  },
+  {
+    number: '04',
+    title: 'Skin and body',
+    items: ['Body wash and washcloths', 'Lotion and lip balm', 'Deodorant'],
+  },
+];
+
+const steps = [
+  ['1', 'Send a request', 'Ask for yourself or for someone else. Nurses, shelter staff, teachers, and family members can all send a request.'],
+  ['2', 'We check in', 'A student volunteer writes back to learn what would help and, if needed, to coordinate with staff on site.'],
+  ['3', 'We bring the kit', 'We show up at a time that works with supplies picked for the person. In hospitals, we always check in with the nurse first.'],
+  ['4', 'We stay if you like', 'If the person wants a hand using anything, or would just like some company, we are happy to stay a while.'],
+];
+
+const places = [
+  ['Hospitals', 'Patients on long stays who are far from their own bathroom and routine.'],
+  ['Shelters', 'People who need the basics and a little time with someone who is not in a hurry.'],
+  ['Schools', 'Students who could use supplies at school, quietly and without fuss.'],
+  ['Homes', 'People who are not very mobile right now, and the family members caring for them.'],
+];
+
+const faqs = [
+  {
+    q: 'Are you barbers?',
+    a: 'No. Care Cuts volunteers are students. We are not licensed barbers, stylists, or cosmetologists, and we do not give professional haircuts. Our volunteers learn a few basic grooming skills from barbers at Snow Leopard Barbershop so they can help safely with simple things.',
+  },
+  {
+    q: 'So what actually happens at a visit?',
+    a: 'We bring a bag of hair care and hygiene supplies picked for the person. If they want, we help with simple things like brushing or detangling, or we just sit and talk. Some visits last five minutes and some last an hour. It is up to the person.',
+  },
+  {
+    q: 'Does it cost anything?',
+    a: 'No. Supplies and visits are always free.',
+  },
+  {
+    q: 'Who can ask for a visit?',
+    a: 'Anyone. The person does not need to be a patient or stuck at home. If they would feel better with a few fresh supplies and some company, that is reason enough.',
+  },
+  {
+    q: 'Can you come to a hospital room?',
+    a: 'Yes, when the care team agrees. We coordinate with the nurse before every hospital visit and follow the unit’s rules.',
+  },
+  {
+    q: 'Is Care Cuts part of a hospital or university?',
+    a: 'No. Care Cuts is an independent, volunteer run program. It is not a clinical service.',
+  },
 ];
 
 function Brand() {
   return (
     <a className="brand" href="#top" data-testid="link-brand">
       <span className="brand-mark" aria-hidden="true">
-        <span className="brand-mark-pole" />
+        <svg viewBox="0 0 24 24" width="18" height="18">
+          <rect x="3" y="5" width="18" height="5" rx="2" fill="#8c4a5a" />
+          {[5, 8, 11, 14, 17].map((x) => (
+            <rect key={x} x={x} y="9" width="1.8" height="9" rx="0.9" fill="#8c4a5a" />
+          ))}
+        </svg>
       </span>
       <span>Care Cuts</span>
     </a>
   );
 }
 
-function BarberPole({ className = '' }: { className?: string }) {
+function KitIllustration() {
   return (
-    <div className={`barber-pole ${className}`} aria-hidden="true">
-      <div className="barber-pole-top">
-        <span className="barber-pole-cap" />
-        <span className="barber-pole-globe" />
-      </div>
-      <div className="barber-pole-body">
-        <span className="barber-pole-stripes" />
-      </div>
-      <div className="barber-pole-base" />
-    </div>
+    <svg className="kit-illustration" viewBox="0 0 360 290" role="img" aria-label="A tote bag holding a comb, a toothbrush, and a bottle of shampoo">
+      <ellipse cx="180" cy="272" rx="128" ry="10" fill="rgba(110, 61, 71, 0.12)" />
+      {/* bottle */}
+      <g transform="rotate(-8 132 120)">
+        <rect x="108" y="64" width="50" height="112" rx="14" fill="#fff8f1" stroke="#6e3d47" strokeWidth="2.5" />
+        <rect x="120" y="44" width="26" height="24" rx="5" fill="#d9a441" stroke="#6e3d47" strokeWidth="2.5" />
+        <rect x="118" y="92" width="30" height="34" rx="6" fill="#f7e3dc" />
+      </g>
+      {/* toothbrush */}
+      <g transform="rotate(14 210 110)">
+        <rect x="203" y="40" width="12" height="140" rx="6" fill="#d9a441" stroke="#6e3d47" strokeWidth="2.5" />
+        <rect x="199" y="34" width="20" height="24" rx="4" fill="#fff8f1" stroke="#6e3d47" strokeWidth="2.5" />
+      </g>
+      {/* comb */}
+      <g transform="rotate(-24 250 120)">
+        <rect x="226" y="70" width="58" height="16" rx="6" fill="#fff8f1" stroke="#6e3d47" strokeWidth="2.5" />
+        {[232, 241, 250, 259, 268, 277].map((x) => (
+          <rect key={x} x={x} y="84" width="4" height="70" rx="2" fill="#fff8f1" stroke="#6e3d47" strokeWidth="2" />
+        ))}
+      </g>
+      {/* handles */}
+      <path d="M118 146 C118 92 160 92 160 146" fill="none" stroke="#6e3d47" strokeWidth="7" strokeLinecap="round" />
+      <path d="M200 146 C200 92 242 92 242 146" fill="none" stroke="#6e3d47" strokeWidth="7" strokeLinecap="round" />
+      {/* bag */}
+      <path d="M78 146 H282 L268 266 Q266 274 258 274 H102 Q94 274 92 266 Z" fill="#8c4a5a" stroke="#6e3d47" strokeWidth="2.5" />
+      <path d="M78 146 H282" stroke="#6e3d47" strokeWidth="2.5" />
+      <text x="180" y="218" textAnchor="middle" fill="#fff8f1" fontFamily="Fraunces, Georgia, serif" fontSize="26" fontWeight="600">Care Cuts</text>
+      <circle cx="180" cy="242" r="4" fill="#d9a441" />
+    </svg>
   );
 }
 
@@ -82,6 +184,18 @@ function FormStatusMessage({ status }: { status: FormStatus }) {
   return null;
 }
 
+function SectionHeading({ kicker, id, title, children }: { kicker: string; id: string; title: string; children?: ReactNode }) {
+  return (
+    <div className="section-heading with-kicker">
+      <span className="section-kicker">{kicker}</span>
+      <div>
+        <h2 id={id} className="text-balance">{title}</h2>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [volunteerStatus, setVolunteerStatus] = useState<FormStatus>('idle');
@@ -96,6 +210,7 @@ function Home() {
     if (formData.get('botcheck')) return;
     const name = String(formData.get('name') ?? '');
     const email = String(formData.get('email') ?? '');
+    const school = String(formData.get('school') ?? '');
     const location = String(formData.get('location') ?? '');
     const note = String(formData.get('note') ?? '');
 
@@ -106,6 +221,7 @@ function Home() {
         from_name: 'Care Cuts website',
         name,
         email,
+        'School and program': school,
         'City or region': location,
         'A little about me': note,
       });
@@ -124,21 +240,25 @@ function Home() {
     const requester = String(formData.get('requester') ?? '');
     const email = String(formData.get('requesterEmail') ?? '');
     const person = String(formData.get('person') ?? '');
+    const setting = String(formData.get('setting') ?? '');
     const location = String(formData.get('visitLocation') ?? '');
-    const care = String(formData.get('care') ?? '');
+    const supplies = formData.getAll('supplies').map(String);
+    const stay = formData.get('stay') ? 'Yes' : 'No, just the supplies';
     const note = String(formData.get('requestNote') ?? '');
 
     setVisitStatus('sending');
     try {
       await sendToWeb3Forms({
-        subject: `Visit request for ${person}`,
+        subject: `Supply request for ${person}`,
         from_name: 'Care Cuts website',
         name: requester,
         email,
         "Person we'd be visiting": person,
-        'Where the visit would happen': location,
-        'Care that would feel good': care,
-        'Anything else to know': note,
+        Setting: setting,
+        'Facility, neighborhood, or city': location,
+        'Supplies that would help': supplies.length ? supplies.join(', ') : 'Not sure yet',
+        'Would like a volunteer to stay and help or visit': stay,
+        'Anything else to know': note || 'Nothing added',
       });
       setVisitStatus('sent');
       form.reset();
@@ -159,8 +279,8 @@ function Home() {
                   {item.label}
                 </a>
               ))}
-              <a className="header-action" href="#contact" data-testid="link-nav-say-hello">
-                Say hello <ArrowDownRight size={15} strokeWidth={2.2} />
+              <a className="header-action" href="#request" data-testid="link-nav-request">
+                Request supplies <ArrowDownRight size={15} strokeWidth={2.2} />
               </a>
             </nav>
             <button
@@ -180,27 +300,26 @@ function Home() {
                 {item.label}
               </a>
             ))}
-            <a href="#contact" onClick={closeMenu} data-testid="link-mobile-say-hello">
-              Say hello
+            <a href="#request" onClick={closeMenu} data-testid="link-mobile-request">
+              Request supplies
             </a>
           </nav>
         </div>
       </header>
       <main>
         <section className="hero" aria-labelledby="hero-title">
-          <BarberPole className="hero-barber-pole" />
           <div className="section-shell hero-grid">
             <div className="reveal">
-              <div className="eyebrow">A little care, brought closer</div>
+              <div className="eyebrow">Student volunteers in Colorado</div>
               <h1 id="hero-title" className="text-balance">
-                A shave and a haircut, <em>where it is hard to get one.</em>
+                Hair care and hygiene supplies, <em>brought to you.</em>
               </h1>
               <p className="hero-copy">
-                We sit down with people who cannot easily get to a barber chair, and take our time. Care Cuts brings free haircuts, shaves, and basic hygiene care to people across Colorado.
+                Care Cuts is a group of student volunteers. We bring free hair care and hygiene supplies to people who cannot easily get them, whether they are in a hospital bed, a shelter, a school, or at home. And we bring the time to sit and talk.
               </p>
               <div className="hero-actions">
                 <a className="button-primary" href="#request" data-testid="button-request-visit">
-                  Request a visit <ArrowDownRight size={17} />
+                  Request supplies <ArrowDownRight size={17} />
                 </a>
                 <a className="button-secondary" href="#volunteer" data-testid="button-volunteer-with-us">
                   Volunteer with us
@@ -208,102 +327,90 @@ function Home() {
               </div>
               <div className="hero-note">
                 <span className="hero-note-mark" aria-hidden="true" />
-                <span>Independent, volunteer-run, and always centered on the person in the chair.</span>
+                <span>Always free. We are students, not licensed barbers, so we do not give professional haircuts.</span>
               </div>
             </div>
-            <div className="ritual-card reveal reveal-delay-1" aria-label="A note about the Care Cuts approach">
+            <div className="kit-card reveal reveal-delay-1">
               <div className="card-topline">
-                <span>Care Cuts / Colorado</span>
-                <span>Since 2025</span>
+                <span>A typical kit</span>
+                <span>Free</span>
               </div>
-              <h2>There is no rush in this chair.</h2>
-              <p>Sometimes the best part is having someone sit beside you, ask how you are, and listen for the answer.</p>
-              <span className="card-signature">with care,<br />Evan</span>
+              <KitIllustration />
+              <p>Shampoo, a comb, a toothbrush, and whatever else would help. Every bag is packed for the person receiving it.</p>
             </div>
           </div>
         </section>
 
         <section className="section section-blush" id="what-we-do" aria-labelledby="what-we-do-title">
           <div className="section-shell">
-            <div className="section-heading with-kicker">
-              <span className="section-kicker">What we do</span>
-              <div>
-                <h2 id="what-we-do-title">A little room to feel like yourself again.</h2>
-                <p>
-                  Long hospital stays, hard stretches at home, or a season when someone cannot get to their regular barber can make ordinary grooming feel far away. We visit hospital rooms, shelters, high schools, private homes, and other places where people could use a little time and care.
-                </p>
+            <SectionHeading kicker="What we do" id="what-we-do-title" title="Simple care, clearly described.">
+              <p>We want you to know exactly what to expect before you ask. Here is what a Care Cuts visit includes, and what it does not.</p>
+            </SectionHeading>
+            <div className="scope-grid">
+              <div className="scope-card scope-yes">
+                <h3>What we do</h3>
+                <ul>
+                  {weDo.map((item) => (
+                    <li key={item}>
+                      <span className="scope-icon" aria-hidden="true"><Check size={15} strokeWidth={3} /></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="scope-card scope-no">
+                <h3>What we do not do</h3>
+                <ul>
+                  {weDoNot.map((item) => (
+                    <li key={item}>
+                      <span className="scope-icon" aria-hidden="true"><Minus size={15} strokeWidth={3} /></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="section" id="kits" aria-labelledby="kits-title">
+          <div className="section-shell">
+            <SectionHeading kicker="What we bring" id="kits-title" title="The everyday basics that are easy to run out of.">
+              <p>Kits change with what has been donated, so tell us what would help most. Hair texture, scent sensitivities, and favorite products all matter, and we will do our best to match them.</p>
+            </SectionHeading>
             <div className="offering-grid">
-              {[
-                ['01', 'Shaves and beard care', 'A close shave, a tidy-up, or a beard shaped with patience.'],
-                ['02', 'Trimming and styling', 'Trimming, shape-ups, and styling that meet someone exactly where they are.'],
-                ['03', 'Washing and detangling', 'Gentle washing, brushing, and detangling without the hurry.'],
-                ['04', 'Take-home kit', 'Simple essentials to make the next day a little easier.'],
-              ].map(([number, title, description]) => (
-                <article className="offering" key={number} data-testid={`card-offering-${number}`}>
-                  <div className="offering-number">{number}</div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+              {kitGroups.map((group) => (
+                <article className="offering" key={group.number} data-testid={`card-offering-${group.number}`}>
+                  <div className="offering-number">{group.number}</div>
+                  <h3>{group.title}</h3>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section" id="why-it-matters" aria-labelledby="why-title">
-          <div className="section-shell matters-grid">
-            <div className="matters-copy">
-              <div className="section-kicker">Why it matters</div>
-              <h2 id="why-title">Feeling cared for is not a small thing.</h2>
-              <p>Grooming is one of the few things a person can still choose when so much else is out of their hands. The way their hair falls. The comfort of a clean face. How they meet the day.</p>
-              <p>A haircut does not fix a hard stretch. But it can offer a moment of privacy, dignity, and being seen as a whole person.</p>
-              <div className="founder-note">
-                <div className="founder-note-label">How Care Cuts began</div>
-                <p>Care Cuts was started by medical students. During COVID, we learned to cut hair on friends and family. Later, we saw how inpatients face that same isolation in hospital rooms, with fewer chances to feel like themselves.</p>
-                <p>Studies have linked personal hygiene with social wellbeing and better hospital outcomes. We believe a little care, offered at the right pace, can make a hard day feel more human.</p>
-              </div>
-            </div>
-            <aside className="quote-box" data-testid="quote-placeholder">
-              <blockquote>We cannot thank them enough!</blockquote>
-              <cite>— A care partner</cite>
-            </aside>
-          </div>
-        </section>
-
-        <section className="section section-blush" id="request" aria-labelledby="request-title">
+        <section className="section section-blush" id="how-it-works" aria-labelledby="how-title">
           <div className="section-shell request-layout">
             <div className="invite-copy">
-              <div className="section-kicker">Request a visit</div>
-              <h2 id="request-title">Just ask. We will start there.</h2>
-              <p>Anyone can ask for a visit. The person does not need to be a patient, confined to a hospital, or unable to leave home. Reach out if they are not mobile right now, have time before they can see their regular barber, or would feel more like themselves with a little grooming and company.</p>
-              <div className="audience-list">
-                <div className="audience-item">
-                  <span className="audience-dot" aria-hidden="true" />
-                  <div>
-                    <h3>Who we visit</h3>
-                    <p>People in hospital rooms, shelters, high schools, private homes, and supportive living spaces across Colorado — including people who are not mobile or are waiting until they can see their regular barber.</p>
+              <div className="section-kicker">How it works</div>
+              <h2 id="how-title" className="text-balance">Just ask. We will take it from there.</h2>
+              <p>Anyone can request supplies. The person does not need to be a patient or stuck at home. If a few fresh basics and a little company would help them feel more like themselves, that is reason enough.</p>
+              <div className="places-grid">
+                {places.map(([title, description]) => (
+                  <div className="place" key={title}>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
                   </div>
-                </div>
-                <div className="audience-item">
-                  <span className="audience-dot" aria-hidden="true" />
-                  <div>
-                    <h3>What to tell us</h3>
-                    <p>A first name, where the visit would happen, and what kind of care would feel good.</p>
-                  </div>
-                </div>
+                ))}
               </div>
-              <a className="button-primary" href="#request-form" style={{ marginTop: '32px' }} data-testid="button-start-request">
-                Start a request <ArrowDownRight size={17} />
-              </a>
             </div>
-            <div className="process" aria-label="How to request a visit">
-              {[
-                ['1', 'Reach out', 'Send a note or ask a nurse, shelter staff member, school staff member, or loved one to contact us.'],
-                ['2', 'We listen', 'We will ask a few gentle questions and find a time that works.'],
-                ['3', 'We come to you', 'A trained volunteer arrives with what we need and plenty of time.'],
-                ['4', 'Take your time', 'We care for hair, beards, and basic hygiene — at the person’s pace.'],
-              ].map(([number, title, description]) => (
+            <div className="process" aria-label="How a request works">
+              {steps.map(([number, title, description]) => (
                 <div className="process-step" key={number} data-testid={`process-step-${number}`}>
                   <span className="process-number">{number}</span>
                   <div>
@@ -314,12 +421,15 @@ function Home() {
               ))}
             </div>
           </div>
-          <div className="section-shell request-form-shell">
+        </section>
+
+        <section className="section" id="request" aria-labelledby="request-title">
+          <div className="section-shell">
             <div className="request-form-card" id="request-form">
               <div className="request-form-intro">
-                <div className="section-kicker">Visit request</div>
-                <h3>Tell us what would help.</h3>
-                <p>Share a few details and we will follow up with a person, not an automated reply. Please leave out private medical details.</p>
+                <div className="section-kicker">Request supplies</div>
+                <h2 id="request-title">Tell us what would help.</h2>
+                <p>A student volunteer will write back as soon as we can. Please leave out private medical details. We only need to know what supplies would be useful and where to bring them.</p>
               </div>
               <form className="request-form" onSubmit={handleVisitRequestSubmit}>
                 <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
@@ -332,28 +442,65 @@ function Home() {
                   <input id="requester-email" name="requesterEmail" type="email" autoComplete="email" required />
                 </div>
                 <div className="form-field">
-                  <label htmlFor="visit-person">Person we would visit</label>
-                  <input id="visit-person" name="person" type="text" required />
+                  <label htmlFor="visit-person">First name of the person receiving supplies</label>
+                  <input id="visit-person" name="person" type="text" placeholder="Can be you" required />
                 </div>
                 <div className="form-field">
-                  <label htmlFor="visit-location">Where would the visit happen?</label>
-                  <input id="visit-location" name="visitLocation" type="text" placeholder="Home, shelter, school, hospital room..." required />
+                  <label htmlFor="visit-setting">Where are they?</label>
+                  <select id="visit-setting" name="setting" required defaultValue="">
+                    <option value="" disabled>Choose one</option>
+                    <option>Hospital</option>
+                    <option>Shelter</option>
+                    <option>School</option>
+                    <option>Home</option>
+                    <option>Somewhere else</option>
+                  </select>
                 </div>
                 <div className="form-field form-field-full">
-                  <label htmlFor="visit-care">What kind of care would feel good?</label>
-                  <input id="visit-care" name="care" type="text" placeholder="A trim, shave, washing, detangling..." required />
+                  <label htmlFor="visit-location">Facility, neighborhood, or city</label>
+                  <input id="visit-location" name="visitLocation" type="text" placeholder="For example, University Hospital in Aurora" required />
                 </div>
+                <fieldset className="form-field form-field-full checkbox-group">
+                  <legend>What supplies would help? Choose any.</legend>
+                  {['Hair care', 'Shaving', 'Oral care', 'Skin and body', 'Not sure yet'].map((option) => (
+                    <label className="chip" key={option}>
+                      <input type="checkbox" name="supplies" value={option} />
+                      <span>{option}</span>
+                    </label>
+                  ))}
+                </fieldset>
+                <label className="toggle-row form-field-full">
+                  <input type="checkbox" name="stay" />
+                  <span>They would like a volunteer to stay a while, to help with simple grooming or just to visit.</span>
+                </label>
                 <div className="form-field form-field-full">
-                  <label htmlFor="request-note">Anything else we should know?</label>
-                  <textarea id="request-note" name="requestNote" placeholder="A little context about the visit..." required />
+                  <label htmlFor="request-note">Anything else we should know? <span className="optional">Optional</span></label>
+                  <textarea id="request-note" name="requestNote" placeholder="Hair type, product preferences, best times to visit..." />
                 </div>
                 <button className="button-primary request-submit" type="submit" disabled={visitStatus === 'sending'}>
-                  {visitStatus === 'sending' ? 'Sending...' : 'Send visit request'} <ArrowDownRight size={17} />
+                  {visitStatus === 'sending' ? 'Sending...' : 'Send request'} <ArrowDownRight size={17} />
                 </button>
-                <p className="form-note">Your request goes straight to our inbox.</p>
+                <p className="form-note">Your request goes straight to our inbox. A person, not a bot, will reply.</p>
                 <FormStatusMessage status={visitStatus} />
               </form>
             </div>
+          </div>
+        </section>
+
+        <section className="section section-blush" id="why-it-matters" aria-labelledby="why-title">
+          <div className="section-shell matters-grid">
+            <div className="matters-copy">
+              <div className="section-kicker">Why it matters</div>
+              <h2 id="why-title" className="text-balance">Feeling clean is not a small thing.</h2>
+              <p>Brushing your teeth, washing your hair, and shaving the way you like are some of the few routines a person still controls when so much else is out of their hands. When those routines slip, people stop feeling like themselves.</p>
+              <p>A new toothbrush will not fix a hard stretch. But it can offer a bit of comfort and dignity, and a reminder that someone noticed.</p>
+            </div>
+            <aside className="founder-card">
+              <div className="founder-note-label">How Care Cuts began</div>
+              <p>Care Cuts was started by medical students in Colorado. We noticed how often patients on long hospital stays go without the basics most of us take for granted.</p>
+              <p>Studies have linked personal hygiene with social wellbeing and better hospital outcomes. We cannot do a nurse’s job or a barber’s job, but we can show up with the right supplies and some time to spare.</p>
+              <span className="card-signature">with care,<br />Evan</span>
+            </aside>
           </div>
         </section>
 
@@ -361,20 +508,20 @@ function Home() {
           <div className="section-shell volunteer-layout">
             <div className="volunteer-intro">
               <div className="section-kicker">Volunteer</div>
-              <h2 id="volunteer-title">Bring your hands. Bring your patience.</h2>
-              <p>New volunteers train with barbers from <a className="inline-link" href="https://www.snowleopardbarbershop.com/" target="_blank" rel="noreferrer">Snow Leopard Barbershop</a>, then pair with someone experienced before heading out on their own. You do not have to know everything. You just have to be willing to listen and learn.</p>
+              <h2 id="volunteer-title" className="text-balance">Students, bring your patience.</h2>
+              <p>Our volunteers are students. You do not need any barbering experience, and you will not be cutting hair. You will pack kits, deliver them, and spend unhurried time with the people you meet. Barbers at <a className="inline-link" href="https://www.snowleopardbarbershop.com/" target="_blank" rel="noreferrer">Snow Leopard Barbershop</a> teach our volunteers a few basic grooming skills so they can help safely when someone asks.</p>
               <a className="button-primary volunteer-link" href="#volunteer-form" data-testid="button-volunteer-interest">
                 I want to volunteer <ArrowDownRight size={17} />
               </a>
             </div>
             <div className="expect-box">
               <h3>What to expect</h3>
-              <p>A gentle introduction to the people, places, and pace of Care Cuts.</p>
+              <p>A gentle start, at your own pace.</p>
               <ul className="expect-list">
-                <li>Hands-on training with professional barbers</li>
-                <li>Your first visits alongside an experienced volunteer</li>
-                <li>Simple, thoughtful care — never a performance</li>
-                <li>Time to ask questions and find your comfort level</li>
+                <li>An orientation on supplies, privacy, and working alongside hospital and shelter staff</li>
+                <li>Basic grooming lessons from professional barbers</li>
+                <li>Your first visits paired with an experienced volunteer</li>
+                <li>Flexible roles: deliveries, kit packing, or outreach</li>
               </ul>
             </div>
           </div>
@@ -383,7 +530,7 @@ function Home() {
               <div className="volunteer-form-intro">
                 <div className="section-kicker">Volunteer interest</div>
                 <h3>Tell us a little about yourself.</h3>
-                <p>Share a few details and we will start a conversation. You do not need to have barbering experience to reach out.</p>
+                <p>Share a few details and we will start a conversation. No experience needed.</p>
               </div>
               <form className="volunteer-form" onSubmit={handleVolunteerSubmit}>
                 <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
@@ -395,16 +542,20 @@ function Home() {
                   <label htmlFor="volunteer-email">Email address</label>
                   <input id="volunteer-email" name="email" type="email" autoComplete="email" required />
                 </div>
-                <div className="form-field form-field-full">
+                <div className="form-field">
+                  <label htmlFor="volunteer-school">School and program</label>
+                  <input id="volunteer-school" name="school" type="text" placeholder="For example, CU Anschutz, nursing" required />
+                </div>
+                <div className="form-field">
                   <label htmlFor="volunteer-location">City or region</label>
                   <input id="volunteer-location" name="location" type="text" autoComplete="address-level2" required />
                 </div>
                 <div className="form-field form-field-full">
-                  <label htmlFor="volunteer-note">A little about you</label>
-                  <textarea id="volunteer-note" name="note" placeholder="What brings you to Care Cuts?" required />
+                  <label htmlFor="volunteer-note">What brings you to Care Cuts? <span className="optional">Optional</span></label>
+                  <textarea id="volunteer-note" name="note" />
                 </div>
                 <button className="button-primary volunteer-submit" type="submit" disabled={volunteerStatus === 'sending'}>
-                  {volunteerStatus === 'sending' ? 'Sending...' : 'Send volunteer request'} <ArrowDownRight size={17} />
+                  {volunteerStatus === 'sending' ? 'Sending...' : 'Send volunteer interest'} <ArrowDownRight size={17} />
                 </button>
                 <p className="form-note">Your message goes straight to our inbox.</p>
                 <FormStatusMessage status={volunteerStatus} />
@@ -413,16 +564,33 @@ function Home() {
           </div>
         </section>
 
+        <section className="section" id="faq" aria-labelledby="faq-title">
+          <div className="section-shell">
+            <SectionHeading kicker="FAQ" id="faq-title" title="Good questions." />
+            <div className="faq-list">
+              {faqs.map((item) => (
+                <details className="faq-item" key={item.q}>
+                  <summary>
+                    {item.q}
+                    <span className="faq-toggle" aria-hidden="true" />
+                  </summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="section partner-section" id="partner" aria-labelledby="partner-title">
           <div className="section-shell">
             <div className="partner-banner">
               <div>
-                <div className="section-kicker">Partner with us</div>
-                <h2 id="partner-title">Good care takes a few good neighbors.</h2>
-                <p>Are you a shop, a product company, or someone who would like to donate? We would love to hear what you have in mind. There is plenty of room to help.</p>
+                <div className="section-kicker">Donate or partner</div>
+                <h2 id="partner-title">Help us stock the kits.</h2>
+                <p>Our kits depend on donations. If you are a shop, a product company, a school group, or someone with extra toothbrushes and travel sized shampoo, we would love to hear from you.</p>
               </div>
-              <a className="button-secondary" href="#contact" data-testid="button-partner-with-us">
-                Let’s talk <ArrowDownRight size={17} />
+              <a className="button-secondary" href={`mailto:${CONTACT_EMAIL}?subject=Donating%20to%20Care%20Cuts`} data-testid="button-partner-with-us">
+                Offer supplies <ArrowDownRight size={17} />
               </a>
             </div>
           </div>
@@ -440,12 +608,9 @@ function Home() {
       <footer className="site-footer">
         <div className="section-shell footer-inner">
           <div className="footer-brand">
-            <span className="brand-mark" aria-hidden="true">
-                <span className="brand-mark-pole" />
-            </span>
-            <span>Care Cuts</span>
+            <Brand />
           </div>
-          <p className="footer-text">Care Cuts is an independent volunteer program, not a clinical service. Hospital visits are coordinated with the bedside nurse.</p>
+          <p className="footer-text">Care Cuts is an independent, student run volunteer program. Our volunteers are not licensed barbers, cosmetologists, or clinicians, and Care Cuts is not a clinical service. Hospital visits are always coordinated with the care team.</p>
         </div>
       </footer>
     </div>
